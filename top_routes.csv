@@ -1,0 +1,245 @@
+pu_zone_name,anomaly_count
+JFK Airport,147578
+Midtown Center,83138
+LaGuardia Airport,75872
+Upper East Side South,75408
+Upper East Side North,65811
+Penn Station/Madison Sq West,64419
+Midtown East,63389
+Times Sq/Theatre District,55838
+Lincoln Square East,52885
+Murray Hill,52121
+Clinton East,51011
+Midtown North,50814
+East Chelsea,50357
+Upper West Side South,48328
+Union Sq,43807
+Midtown South,40880
+Lenox Hill West,39896
+Upper West Side North,35959
+West Village,33079
+Sutton Place/Turtle Bay North,30922
+East Village,30202
+West Chelsea/Hudson Yards,30185
+Garment District,29035
+Yorkville West,28819
+Lenox Hill East,28135
+Central Park,27515
+Gramercy,26692
+Flatiron,25870
+TriBeCa/Civic Center,25314
+Greenwich Village South,20519
+UN/Turtle Bay South,20236
+Greenwich Village North,20008
+Lower East Side,17532
+Little Italy/NoLiTa,17310
+Lincoln Square West,15896
+Manhattan Valley,15145
+SoHo,14082
+Kips Bay,13782
+N/A,13678
+Yorkville East,13628
+Meatpacking/West Village West,13303
+East Elmhurst,11965
+East Harlem South,11076
+Battery Park City,11076
+Clinton West,10725
+Financial District North,10479
+World Trade Center,10142
+Hudson Sq,8034
+Morningside Heights,7943
+Financial District South,5920
+Bloomingdale,4714
+East Harlem North,3914
+Central Harlem,3505
+Seaport,3277
+Sunnyside,2261
+Two Bridges/Seward Park,1943
+Chinatown,1923
+Long Island City/Hunters Point,1748
+Central Harlem North,1641
+Downtown Brooklyn/MetroTech,1419
+Alphabet City,1319
+Baisley Park,1287
+Stuy Town/Peter Cooper Village,1228
+Hamilton Heights,1214
+Long Island City/Queens Plaza,1112
+Washington Heights South,1055
+Battery Park,924
+Astoria,895
+Manhattanville,893
+Outside of NYC,849
+Brooklyn Heights,825
+Queensbridge/Ravenswood,795
+Fort Greene,736
+Boerum Hill,700
+Jackson Heights,697
+South Ozone Park,668
+Williamsburg (South Side),658
+Williamsburg (North Side),625
+South Jamaica,589
+Jamaica,579
+Flushing Meadows-Corona Park,567
+DUMBO/Vinegar Hill,563
+Park Slope,504
+Richmond Hill,486
+East Williamsburg,485
+Woodside,462
+Steinway,449
+East New York,400
+Crown Heights North,396
+Forest Hills,362
+Briarwood/Jamaica Hills,352
+Canarsie,336
+Springfield Gardens South,320
+Cobble Hill,306
+Prospect-Lefferts Gardens,302
+Kew Gardens,295
+West Concourse,288
+Brownsville,287
+Co-Op City,286
+Greenpoint,282
+Old Astoria,282
+Red Hook,274
+Elmhurst,272
+Saint Albans,269
+Mott Haven/Port Morris,268
+Clinton Hill,261
+Flatbush/Ditmas Park,261
+Carroll Gardens,254
+Bedford,237
+Springfield Gardens North,235
+Soundview/Castle Hill,231
+Stuyvesant Heights,226
+Hammels/Arverne,223
+Far Rockaway,217
+East Concourse/Concourse Village,213
+Williamsbridge/Olinville,206
+Bay Ridge,203
+Queens Village,199
+Flatlands,195
+Melrose South,191
+Washington Heights North,184
+Coney Island,184
+Van Nest/Morris Park,179
+University Heights/Morris Heights,177
+Bushwick South,175
+Rego Park,171
+Jamaica Estates,168
+Flushing,167
+Corona,163
+Ocean Hill,161
+Hillcrest/Pomonok,157
+East Flatbush/Farragut,153
+Laurelton,148
+Prospect Heights,148
+Parkchester,147
+Morrisania/Melrose,146
+East Flatbush/Remsen Village,146
+Maspeth,143
+Crown Heights South,142
+Highbridge,137
+Starrett City,136
+Rosedale,133
+Mount Hope,133
+Bushwick North,131
+Spuyten Duyvil/Kingsbridge,131
+East Tremont,127
+Cambria Heights,127
+Bedford Park,125
+Midwood,124
+Norwood,124
+Kew Gardens Hills,121
+Inwood,119
+Van Cortlandt Village,119
+Sheepshead Bay,117
+Claremont/Bathgate,116
+Sunset Park West,114
+Marine Park/Mill Basin,111
+Howard Beach,110
+Ridgewood,110
+Brighton Beach,109
+Elmhurst/Maspeth,108
+Erasmus,107
+Roosevelt Island,106
+Kingsbridge Heights,101
+Gravesend,100
+East New York/Pennsylvania Avenue,98
+Schuylerville/Edgewater Park,94
+Randalls Island,91
+Pelham Parkway,90
+Bensonhurst West,89
+Cypress Hills,86
+Riverdale/North Riverdale/Fieldston,84
+Woodlawn/Wakefield,83
+Eastchester,82
+Soundview/Bruckner,82
+Borough Park,80
+Bronxdale,78
+Bensonhurst East,77
+Westchester Village/Unionport,75
+Hollis,74
+South Williamsburg,73
+Woodhaven,69
+West Farms/Bronx River,66
+Bellerose,65
+Homecrest,64
+Middle Village,64
+Dyker Heights,63
+Gowanus,62
+Newark Airport,62
+Kensington,61
+Murray Hill-Queens,61
+Ozone Park,59
+Hunts Point,59
+Crotona Park East,57
+Rockaway Park,56
+Belmont,55
+Glendale,54
+Saint Michaels Cemetery/Woodside,54
+Bath Beach,53
+Fordham South,53
+Allerton/Pelham Gardens,53
+College Point,52
+Longwood,51
+Glen Oaks,51
+Madison,49
+Bloomfield/Emerson Hill,45
+Fresh Meadows,43
+Queensboro Hill,42
+North Corona,42
+Manhattan Beach,42
+Auburndale,41
+Whitestone,41
+Sunset Park East,41
+Bayside,41
+Oakland Gardens,39
+Pelham Bay,39
+Windsor Terrace,37
+Columbia Street,34
+Marine Park/Floyd Bennett Field,31
+Charleston/Tottenville,27
+Prospect Park,27
+Bay Terrace/Fort Totten,25
+Brooklyn Navy Yard,24
+Marble Hill,24
+Arrochar/Fort Wadsworth,24
+Douglaston,24
+Ocean Parkway South,23
+East Flushing,21
+Bronx Park,15
+Arden Heights,13
+South Beach/Dongan Hills,12
+Inwood Hill Park,12
+Highbridge Park,11
+Astoria Park,10
+Van Cortlandt Park,9
+Willets Point,9
+Forest Park/Highland Park,8
+City Island,5
+Pelham Bay Park,4
+Jamaica Bay,3
+Stapleton,1
+Great Kills,1
+Heartland Village/Todt Hill,1
+Crotona Park,1

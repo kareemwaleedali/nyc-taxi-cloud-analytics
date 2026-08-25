@@ -1,0 +1,134 @@
+=== PHYSICAL PLAN: top_routes (window-function ranking) ===
+Captured from: aggregate_and_analyze.py on Amazon EMR (emr-7.13.0, Spark 3.5.6)
+Cluster: 1x m5.xlarge primary + 2x m5.xlarge core
+Input: s3://learnerlab-assim/silver/yellow_taxi_clean (35,541,024 rows)
+
+== Physical Plan ==
+AdaptiveSparkPlan (39)
++- Sort (38)
+   +- Exchange (37)
+      +- Filter (36)
+         +- Window (35)
+            +- Sort (34)
+               +- Window (33)
+                  +- Sort (32)
+                     +- Exchange (31)
+                        +- HashAggregate (30)
+                           +- Exchange (29)
+                              +- HashAggregate (28)
+                                 +- InMemoryTableScan (1)
+                                       +- InMemoryRelation (2)
+                                             +- AdaptiveSparkPlan (27)
+                                                +- == Final Plan ==
+                                                   * Project (15)
+                                                   +- * BroadcastHashJoin LeftOuter BuildRight (14)
+                                                      :- * Project (11)
+                                                      :  +- * BroadcastHashJoin LeftOuter BuildRight (10)
+                                                      :     :- * ColumnarToRow (4)
+                                                      :     :  +- Scan parquet  (3)
+                                                      :     +- BroadcastQueryStage (9), Statistics(sizeInBytes=1026.1 KiB, rowCount=265)
+                                                      :        +- BroadcastExchange (8)
+                                                      :           +- * Project (7)
+                                                      :              +- * Filter (6)
+                                                      :                 +- Scan csv  (5)
+                                                      +- BroadcastQueryStage (13), Statistics(sizeInBytes=1026.1 KiB, rowCount=265)
+                                                         +- ReusedExchange (12)
+                                                +- == Initial Plan ==
+                                                   Project (26)
+                                                   +- BroadcastHashJoin LeftOuter BuildRight (25)
+                                                      :- Project (20)
+                                                      :  +- BroadcastHashJoin LeftOuter BuildRight (19)
+                                                      :     :- Scan parquet  (3)
+                                                      :     +- BroadcastExchange (18)
+                                                      :        +- Project (17)
+                                                      :           +- Filter (16)
+                                                      :              +- Scan csv  (5)
+                                                      +- BroadcastExchange (24)
+                                                         +- Project (23)
+                                                            +- Filter (22)
+                                                               +- Scan csv  (21)
+
+
+--- Key operators (full detail) ---
+
+(3) Scan parquet
+Location: InMemoryFileIndex [s3://learnerlab-assim/silver/yellow_taxi_clean]
+Batched: true
+ReadSchema: struct<VendorID:bigint,pickup_dt:timestamp_ntz,dropoff_dt:timestamp_ntz,
+  passenger_count:double,trip_distance:double,RatecodeID:double,store_and_fwd_flag:string,
+  pu_zone:bigint,do_zone:bigint,payment_type:bigint,fare_amount:double,extra:double,
+  mta_tax:double,tip_amount:double,tolls_amount:double,improvement_surcharge:double,
+  total_amount:double,congestion_surcharge:double,airport_fee:double,
+  trip_duration_min:double,fare_per_mile:double,tip_pct:double,pickup_hour:int,
+  pickup_dow:int,route:string>
+
+(5) Scan csv
+Location: InMemoryFileIndex [s3://learnerlab-assim/bronze/taxi_zone_lookup/taxi_zone_lookup.csv]
+PushedFilters: [IsNotNull(LocationID)]
+ReadSchema: struct<LocationID:int,Borough:string,Zone:string>
+
+(8) BroadcastExchange
+Input [3]: [pu_zone, pu_borough, pu_zone_name]
+Arguments: HashedRelationBroadcastMode(List(cast(input[0, int, false] as bigint)),false), [plan_id=141]
+
+(10) BroadcastHashJoin [codegen id : 3]
+Left keys [1]: [pu_zone]
+Right keys [1]: [cast(pu_zone as bigint)]
+Join type: LeftOuter
+
+(12) ReusedExchange [Reuses operator id: 8]
+Output [3]: [do_zone, do_borough, do_zone_name]
+
+(14) BroadcastHashJoin [codegen id : 3]
+Left keys [1]: [do_zone]
+Right keys [1]: [cast(do_zone as bigint)]
+Join type: LeftOuter
+
+(2) InMemoryRelation
+CachedRDDBuilder(... StorageLevel(disk, memory, deserialized, 1 replicas) ...)
+
+(28) HashAggregate   [partial / map-side combine]
+Keys [4]: [pickup_month, route, pu_zone_name, do_zone_name]
+Functions [2]: [partial_count(1), partial_sum(total_amount)]
+
+(29) Exchange        [SHUFFLE 1 - aggregation]
+Arguments: hashpartitioning(pickup_month, route, pu_zone_name, do_zone_name, 1000),
+  ENSURE_REQUIREMENTS, [plan_id=739]
+
+(30) HashAggregate   [final aggregation]
+Keys [4]: [pickup_month, route, pu_zone_name, do_zone_name]
+Functions [2]: [count(1), sum(total_amount)]
+Results: trip_count, total_revenue
+
+(31) Exchange        [SHUFFLE 2 - re-partition for window functions]
+Arguments: hashpartitioning(pickup_month, 1000), ENSURE_REQUIREMENTS, [plan_id=742]
+
+(32) Sort
+Arguments: [pickup_month ASC NULLS FIRST, total_revenue DESC NULLS LAST]
+
+(33) Window          [revenue_rank]
+Arguments: [rank(total_revenue) windowspecdefinition(pickup_month,
+  total_revenue DESC NULLS LAST, specifiedwindowframe(RowFrame,
+  unboundedpreceding$(), currentrow$())) AS revenue_rank],
+  [pickup_month], [total_revenue DESC NULLS LAST]
+
+(34) Sort
+Arguments: [pickup_month ASC NULLS FIRST, trip_count DESC NULLS LAST]
+
+(35) Window          [volume_rank]
+Arguments: [rank(trip_count) windowspecdefinition(pickup_month,
+  trip_count DESC NULLS LAST, specifiedwindowframe(RowFrame,
+  unboundedpreceding$(), currentrow$())) AS volume_rank],
+  [pickup_month], [trip_count DESC NULLS LAST]
+
+(36) Filter
+Condition : ((revenue_rank <= 10) OR (volume_rank <= 10))
+
+(37) Exchange        [final ordering]
+Arguments: rangepartitioning(pickup_month ASC NULLS FIRST,
+  revenue_rank ASC NULLS FIRST, 1000), ENSURE_REQUIREMENTS, [plan_id=750]
+
+(38) Sort
+Arguments: [pickup_month ASC NULLS FIRST, revenue_rank ASC NULLS FIRST]
+
+=== END PHYSICAL PLAN ===

@@ -1,0 +1,208 @@
+pickup_month,route,pu_zone_name,do_zone_name,trip_count,total_revenue,revenue_rank,volume_rank
+1,132-265,JFK Airport,Outside of NYC,4878,577586.4199999985,1,52
+1,132-230,JFK Airport,Times Sq/Theatre District,5763,532136.6199999653,2,32
+1,138-230,LaGuardia Airport,Times Sq/Theatre District,5024,368903.46000000037,3,47
+1,264-264,N/A,N/A,13597,366844.0199999995,4,4
+1,132-48,JFK Airport,Clinton East,3900,356637.24999998306,5,84
+1,237-236,Upper East Side South,Upper East Side North,21343,329425.2100000062,6,1
+1,132-164,JFK Airport,Midtown South,3094,289956.7899999939,7,156
+1,236-237,Upper East Side North,Upper East Side South,18089,289045.63000000524,8,2
+1,132-170,JFK Airport,Murray Hill,2696,253865.61999999746,9,209
+1,132-161,JFK Airport,Midtown Center,2534,239208.06999999794,10,237
+1,237-237,Upper East Side South,Upper East Side South,13478,182509.20000000298,18,5
+1,236-236,Upper East Side North,Upper East Side North,13744,180511.53000000314,20,3
+1,161-236,Midtown Center,Upper East Side North,8218,176066.65999999922,21,8
+1,161-237,Midtown Center,Upper East Side South,8929,147916.9800000021,34,7
+1,237-161,Upper East Side South,Midtown Center,8985,145494.7100000022,36,6
+1,141-236,Lenox Hill West,Upper East Side North,7943,121400.96000000167,51,9
+1,142-239,Lincoln Square East,Upper West Side South,7856,116030.66000000124,58,10
+2,132-230,JFK Airport,Times Sq/Theatre District,5780,531363.6799999645,1,20
+2,132-265,JFK Airport,Outside of NYC,4207,514353.4199999972,2,61
+2,264-264,N/A,N/A,17031,449408.18999999884,3,2
+2,138-230,LaGuardia Airport,Times Sq/Theatre District,4565,336718.49999999854,4,53
+2,132-48,JFK Airport,Clinton East,3618,328854.5299999857,5,90
+2,237-236,Upper East Side South,Upper East Side North,19023,293215.24000000674,6,1
+2,132-164,JFK Airport,Midtown South,2834,265151.80999999546,7,167
+2,236-237,Upper East Side North,Upper East Side South,16307,261156.8100000038,8,3
+2,132-161,JFK Airport,Midtown Center,2476,231997.15999999785,9,225
+2,132-163,JFK Airport,Midtown North,2462,225792.4999999973,10,229
+2,161-236,Midtown Center,Upper East Side North,7853,168722.49999999927,18,8
+2,236-236,Upper East Side North,Upper East Side North,12504,163905.51000000213,19,4
+2,237-237,Upper East Side South,Upper East Side South,11910,161335.26000000283,21,5
+2,161-237,Midtown Center,Upper East Side South,8489,142922.59000000148,26,6
+2,237-161,Upper East Side South,Midtown Center,8052,130677.88000000195,38,7
+2,142-239,Lincoln Square East,Upper West Side South,7190,107173.0600000009,55,10
+2,239-238,Upper West Side South,Upper West Side North,7215,99902.79000000075,65,9
+3,264-264,N/A,N/A,24765,690384.6800000038,1,1
+3,132-265,JFK Airport,Outside of NYC,5267,677572.669999999,2,49
+3,132-230,JFK Airport,Times Sq/Theatre District,7227,670339.640000011,3,16
+3,138-230,LaGuardia Airport,Times Sq/Theatre District,7150,538712.1700000007,4,17
+3,132-48,JFK Airport,Clinton East,4549,417569.1399999754,5,75
+3,132-164,JFK Airport,Midtown South,3908,366948.7299999834,6,113
+3,132-170,JFK Airport,Murray Hill,3528,329614.99999998836,7,147
+3,230-138,Times Sq/Theatre District,LaGuardia Airport,4274,324563.8599999991,8,93
+3,237-236,Upper East Side South,Upper East Side North,20926,322413.8900000044,9,2
+3,132-161,JFK Airport,Midtown Center,3379,316481.42999999085,10,166
+3,236-237,Upper East Side North,Upper East Side South,17716,286281.61000000226,12,3
+3,161-236,Midtown Center,Upper East Side North,8826,192155.7599999991,25,8
+3,237-237,Upper East Side South,Upper East Side South,13550,183754.3900000022,28,5
+3,236-236,Upper East Side North,Upper East Side North,13726,179181.30000000392,33,4
+3,161-237,Midtown Center,Upper East Side South,9956,170824.55000000214,35,6
+3,237-161,Upper East Side South,Midtown Center,9683,164395.40000000142,39,7
+3,142-239,Lincoln Square East,Upper West Side South,8509,128284.41000000133,64,9
+3,239-238,Upper West Side South,Upper West Side North,8247,114150.60000000153,80,10
+4,264-264,N/A,N/A,28027,795977.7800000029,1,1
+4,132-230,JFK Airport,Times Sq/Theatre District,8564,791963.5800000529,2,9
+4,132-265,JFK Airport,Outside of NYC,5797,753163.2500000045,3,31
+4,132-48,JFK Airport,Clinton East,4797,442752.7699999777,4,56
+4,138-230,LaGuardia Airport,Times Sq/Theatre District,5692,433248.0299999996,5,32
+4,132-164,JFK Airport,Midtown South,4444,417668.03999998,6,69
+4,132-163,JFK Airport,Midtown North,3857,356169.0599999898,7,101
+4,237-236,Upper East Side South,Upper East Side North,21730,339297.75000000827,8,2
+4,132-161,JFK Airport,Midtown Center,3589,337694.2499999903,9,120
+4,132-170,JFK Airport,Murray Hill,3495,328210.3099999916,10,126
+4,236-237,Upper East Side North,Upper East Side South,18257,297360.29000000644,13,3
+4,237-237,Upper East Side South,Upper East Side South,13826,189924.78000000294,25,4
+4,161-236,Midtown Center,Upper East Side North,8608,188901.89999999988,26,8
+4,236-236,Upper East Side North,Upper East Side North,13729,178096.72000000294,32,5
+4,161-237,Midtown Center,Upper East Side South,9599,164986.63000000187,36,6
+4,237-161,Upper East Side South,Midtown Center,9256,157421.31000000113,42,7
+4,142-239,Lincoln Square East,Upper West Side South,8388,126399.94000000149,62,10
+5,264-264,N/A,N/A,29764,874137.6800000111,1,1
+5,132-230,JFK Airport,Times Sq/Theatre District,8151,756472.9600000372,2,13
+5,132-265,JFK Airport,Outside of NYC,5537,723376.7900000048,3,47
+5,138-230,LaGuardia Airport,Times Sq/Theatre District,7236,568444.6699999991,4,17
+5,132-48,JFK Airport,Clinton East,4794,441797.47999997693,5,72
+5,132-164,JFK Airport,Midtown South,4570,429966.3699999789,6,80
+5,237-236,Upper East Side South,Upper East Side North,24542,403636.4600000081,7,2
+5,138-161,LaGuardia Airport,Midtown Center,4883,370202.11000000034,8,69
+5,132-161,JFK Airport,Midtown Center,3924,367504.32999998756,9,106
+5,236-237,Upper East Side North,Upper East Side South,20917,351572.3200000051,10,3
+5,237-237,Upper East Side South,Upper East Side South,16095,227481.15000000253,24,4
+5,161-236,Midtown Center,Upper East Side North,9757,223997.72999999893,26,8
+5,161-237,Midtown Center,Upper East Side South,11502,203088.99000000255,29,6
+5,236-236,Upper East Side North,Upper East Side North,15057,200765.9000000034,30,5
+5,237-161,Upper East Side South,Midtown Center,11112,194102.8900000023,31,7
+5,142-239,Lincoln Square East,Upper West Side South,8780,135963.40000000192,68,9
+5,239-142,Upper West Side South,Lincoln Square East,8425,124128.03000000148,84,10
+6,132-265,JFK Airport,Outside of NYC,6901,926635.5800000076,1,16
+6,264-264,N/A,N/A,26362,761098.4300000055,2,1
+6,132-230,JFK Airport,Times Sq/Theatre District,7521,698209.8100000238,3,13
+6,138-230,LaGuardia Airport,Times Sq/Theatre District,6822,529784.8999999979,4,18
+6,132-48,JFK Airport,Clinton East,4775,440101.1699999771,5,56
+6,132-164,JFK Airport,Midtown South,4383,413583.47999998037,6,77
+6,230-138,Times Sq/Theatre District,LaGuardia Airport,4470,339714.48000000033,7,70
+6,237-236,Upper East Side South,Upper East Side North,21050,330807.46000000706,8,2
+6,132-170,JFK Airport,Murray Hill,3495,329076.81999999133,9,132
+6,138-161,LaGuardia Airport,Midtown Center,4391,328693.5899999998,10,75
+6,236-237,Upper East Side North,Upper East Side South,18047,293777.4800000031,14,3
+6,161-236,Midtown Center,Upper East Side North,8758,194283.62999999968,26,8
+6,237-237,Upper East Side South,Upper East Side South,13932,191737.99000000337,27,4
+6,237-161,Upper East Side South,Midtown Center,10231,177405.61000000263,36,7
+6,161-237,Midtown Center,Upper East Side South,10277,177026.20000000243,37,6
+6,236-236,Upper East Side North,Upper East Side North,13383,173085.47000000297,40,5
+6,237-162,Upper East Side South,Midtown East,8155,132344.51000000106,66,9
+6,142-239,Lincoln Square East,Upper West Side South,7867,118796.95000000132,72,10
+7,132-265,JFK Airport,Outside of NYC,7502,972790.4600000081,1,8
+7,132-230,JFK Airport,Times Sq/Theatre District,7482,690668.6100000204,2,9
+7,264-264,N/A,N/A,22901,655213.5500000002,3,1
+7,138-230,LaGuardia Airport,Times Sq/Theatre District,5749,434597.2900000013,4,17
+7,132-48,JFK Airport,Clinton East,4439,408552.7099999797,5,42
+7,132-164,JFK Airport,Midtown South,4033,378606.21999998484,6,61
+7,138-265,LaGuardia Airport,Outside of NYC,1962,293561.1599999993,7,318
+7,132-170,JFK Airport,Murray Hill,3124,292390.159999994,8,128
+7,132-163,JFK Airport,Midtown North,3133,288954.20999999467,9,126
+7,132-161,JFK Airport,Midtown Center,3054,285995.85999999556,10,136
+7,237-236,Upper East Side South,Upper East Side North,14020,210082.58000000386,17,2
+7,236-237,Upper East Side North,Upper East Side South,11519,179586.65000000282,24,3
+7,161-236,Midtown Center,Upper East Side North,7096,151113.20999999982,35,10
+7,161-237,Midtown Center,Upper East Side South,8348,141410.67000000156,40,6
+7,237-161,Upper East Side South,Midtown Center,8348,139772.69000000117,43,6
+7,237-237,Upper East Side South,Upper East Side South,10385,138772.34000000166,45,4
+7,236-236,Upper East Side North,Upper East Side North,9060,114217.1400000011,60,5
+8,132-265,JFK Airport,Outside of NYC,7489,946385.6099999999,1,8
+8,132-230,JFK Airport,Times Sq/Theatre District,6861,638351.0600000113,2,10
+8,264-264,N/A,N/A,19478,555821.9900000019,3,1
+8,138-230,LaGuardia Airport,Times Sq/Theatre District,5578,421720.72,4,16
+8,132-48,JFK Airport,Clinton East,4081,377326.5600000048,5,55
+8,132-164,JFK Airport,Midtown South,3535,334017.9900000035,6,75
+8,230-138,Times Sq/Theatre District,LaGuardia Airport,4015,301162.47999999934,7,57
+8,132-161,JFK Airport,Midtown Center,2948,275616.54000000237,8,138
+8,132-163,JFK Airport,Midtown North,2936,271294.1000000021,9,140
+8,230-132,Times Sq/Theatre District,JFK Airport,2903,264809.7400000017,10,148
+8,237-236,Upper East Side South,Upper East Side North,13614,203889.97000000087,17,2
+8,236-237,Upper East Side North,Upper East Side South,11369,176790.5500000001,23,3
+8,161-236,Midtown Center,Upper East Side North,7052,146948.05000000016,35,9
+8,237-237,Upper East Side South,Upper East Side South,10328,136750.73999999953,36,4
+8,161-237,Midtown Center,Upper East Side South,8303,136306.22999999986,37,5
+8,237-161,Upper East Side South,Midtown Center,7977,132017.70999999985,43,7
+8,236-236,Upper East Side North,Upper East Side North,8269,104866.4899999992,65,6
+9,132-265,JFK Airport,Outside of NYC,6046,816960.5400000019,1,16
+9,132-230,JFK Airport,Times Sq/Theatre District,7372,692884.5300000132,2,8
+9,264-264,N/A,N/A,19201,546953.9200000028,3,1
+9,138-230,LaGuardia Airport,Times Sq/Theatre District,6099,497665.8999999993,4,15
+9,132-48,JFK Airport,Clinton East,4253,397421.26000000513,5,51
+9,132-164,JFK Airport,Midtown South,4137,392580.00000000536,6,53
+9,237-236,Upper East Side South,Upper East Side North,19053,309871.9800000026,7,2
+9,138-161,LaGuardia Airport,Midtown Center,3910,306750.49999999953,8,62
+9,132-170,JFK Airport,Murray Hill,3166,301509.01000000245,9,108
+9,230-138,Times Sq/Theatre District,LaGuardia Airport,3760,296752.39999999915,10,73
+9,236-237,Upper East Side North,Upper East Side South,16445,273916.76000000176,13,3
+9,237-237,Upper East Side South,Upper East Side South,12926,185211.7800000004,25,4
+9,236-236,Upper East Side North,Upper East Side North,12185,161224.5799999997,30,5
+9,237-161,Upper East Side South,Midtown Center,8298,151974.26,31,6
+9,161-237,Midtown Center,Upper East Side South,8134,146336.66999999993,36,7
+9,237-162,Upper East Side South,Midtown East,6608,114605.01999999955,59,10
+9,142-239,Lincoln Square East,Upper West Side South,6743,102648.67999999925,76,9
+10,132-265,JFK Airport,Outside of NYC,6548,850582.9600000008,1,25
+10,132-230,JFK Airport,Times Sq/Theatre District,9018,847718.1200000166,2,10
+10,264-264,N/A,N/A,20286,590553.7100000011,3,3
+10,138-230,LaGuardia Airport,Times Sq/Theatre District,7400,588343.540000001,4,16
+10,132-164,JFK Airport,Midtown South,4832,461426.8100000055,5,68
+10,132-48,JFK Airport,Clinton East,4870,455098.96000000514,6,65
+10,230-138,Times Sq/Theatre District,LaGuardia Airport,5503,424752.4399999996,7,47
+10,132-161,JFK Airport,Midtown Center,4123,392598.54000000376,8,103
+10,138-161,LaGuardia Airport,Midtown Center,5077,388727.69999999914,9,58
+10,237-236,Upper East Side South,Upper East Side North,24021,387124.2600000043,10,1
+10,236-237,Upper East Side North,Upper East Side South,20698,340304.2000000025,13,2
+10,161-236,Midtown Center,Upper East Side North,9776,222133.42999999985,24,8
+10,237-237,Upper East Side South,Upper East Side South,15624,219165.59999999998,26,4
+10,161-237,Midtown Center,Upper East Side South,11629,207194.81000000032,28,6
+10,237-161,Upper East Side South,Midtown Center,10936,192061.09000000017,30,7
+10,236-236,Upper East Side North,Upper East Side North,14731,191953.83999999965,31,5
+10,142-239,Lincoln Square East,Upper West Side South,9241,139703.55999999962,63,9
+11,132-230,JFK Airport,Times Sq/Theatre District,7981,748729.1800000145,1,13
+11,132-265,JFK Airport,Outside of NYC,5635,732961.6000000002,2,43
+11,138-230,LaGuardia Airport,Times Sq/Theatre District,7087,573052.0599999997,3,17
+11,264-264,N/A,N/A,17554,497147.8500000025,4,3
+11,132-164,JFK Airport,Midtown South,4263,406976.48000000446,5,92
+11,132-48,JFK Airport,Clinton East,4259,396891.28000000457,6,93
+11,138-161,LaGuardia Airport,Midtown Center,5099,395908.5999999992,7,57
+11,237-236,Upper East Side South,Upper East Side North,24005,394005.0000000046,8,1
+11,230-138,Times Sq/Theatre District,LaGuardia Airport,4641,358416.6099999992,9,74
+11,236-237,Upper East Side North,Upper East Side South,20654,343083.80000000517,10,2
+11,161-236,Midtown Center,Upper East Side North,9919,229265.11999999924,22,8
+11,237-237,Upper East Side South,Upper East Side South,15999,228319.63000000088,23,4
+11,161-237,Midtown Center,Upper East Side South,11760,213440.32000000033,25,6
+11,236-236,Upper East Side North,Upper East Side North,15455,201935.94,26,5
+11,237-161,Upper East Side South,Midtown Center,10870,195322.61000000013,30,7
+11,237-162,Upper East Side South,Midtown East,8473,143273.10999999967,51,10
+11,142-239,Lincoln Square East,Upper West Side South,8528,130760.49999999971,68,9
+12,132-230,JFK Airport,Times Sq/Theatre District,7821,730672.6800000116,1,13
+12,132-265,JFK Airport,Outside of NYC,5549,713514.7800000013,2,46
+12,138-230,LaGuardia Airport,Times Sq/Theatre District,7061,597083.2800000022,3,17
+12,132-48,JFK Airport,Clinton East,4463,415055.3600000072,4,80
+12,230-138,Times Sq/Theatre District,LaGuardia Airport,5259,411165.22000000085,5,52
+12,237-236,Upper East Side South,Upper East Side North,24191,389724.5800000064,6,1
+12,132-164,JFK Airport,Midtown South,4058,385402.7800000069,7,110
+12,138-161,LaGuardia Airport,Midtown Center,4601,369616.53000000055,8,76
+12,236-237,Upper East Side North,Upper East Side South,20993,345221.99000000407,9,2
+12,132-161,JFK Airport,Midtown Center,3475,328457.03000000503,10,154
+12,237-237,Upper East Side South,Upper East Side South,16445,232223.55000000144,20,3
+12,236-236,Upper East Side North,Upper East Side North,16135,211441.9400000023,24,4
+12,237-161,Upper East Side South,Midtown Center,9601,181587.23000000068,30,6
+12,161-237,Midtown Center,Upper East Side South,9778,175740.84000000058,33,5
+12,237-162,Upper East Side South,Midtown East,8960,157360.61000000086,39,9
+12,142-239,Lincoln Square East,Upper West Side South,9521,143158.76000000065,50,7
+12,239-142,Upper West Side South,Lincoln Square East,9067,132734.5400000002,57,8
+12,239-238,Upper West Side South,Upper West Side North,8797,121404.67000000006,75,10

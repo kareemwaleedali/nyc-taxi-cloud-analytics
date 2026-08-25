@@ -1,0 +1,272 @@
+-- ============================================================================
+-- IST3134 Group Assignment - NYC Yellow Taxi
+-- SOLUTION B: Amazon Athena SQL
+--
+-- Runs the same four analyses as Solution A (PySpark on EMR), against the
+-- SAME cleaned silver-layer Parquet in S3. Keeping both solutions on identical
+-- input is what makes the comparison fair - we are comparing execution
+-- ENGINES, not cleaning logic.
+--
+-- Run each numbered query separately in the Athena Query editor and record
+-- "Run time" and "Data scanned" from the results panel each time.
+--
+-- SETUP FIRST: Athena -> Query editor -> Settings -> Manage ->
+--   Query result location: s3://learnerlab-assim/athena-results/
+-- ============================================================================
+
+
+-- ============================================================================
+-- STEP 0 - Create the database
+-- ============================================================================
+
+CREATE DATABASE IF NOT EXISTS nyctaxi;
+
+
+-- ============================================================================
+-- STEP 1 - External table over the silver-layer Parquet
+--
+-- Note: Spark wrote this partitioned by pickup_month, so pickup_month is a
+-- PARTITION column (it lives in the S3 path, not inside the Parquet files).
+-- Athena column names are case-insensitive and stored lowercase.
+-- ============================================================================
+
+CREATE EXTERNAL TABLE IF NOT EXISTS nyctaxi.yellow_taxi_clean (
+    vendorid              BIGINT,
+    pickup_dt             TIMESTAMP,
+    dropoff_dt            TIMESTAMP,
+    passenger_count       DOUBLE,
+    trip_distance         DOUBLE,
+    ratecodeid            DOUBLE,
+    store_and_fwd_flag    STRING,
+    pu_zone               BIGINT,
+    do_zone               BIGINT,
+    payment_type          BIGINT,
+    fare_amount           DOUBLE,
+    extra                 DOUBLE,
+    mta_tax               DOUBLE,
+    tip_amount            DOUBLE,
+    tolls_amount          DOUBLE,
+    improvement_surcharge DOUBLE,
+    total_amount          DOUBLE,
+    congestion_surcharge  DOUBLE,
+    airport_fee           DOUBLE,
+    trip_duration_min     DOUBLE,
+    fare_per_mile         DOUBLE,
+    tip_pct               DOUBLE,
+    pickup_hour           INT,
+    pickup_dow            INT,
+    route                 STRING
+)
+PARTITIONED BY (pickup_month INT)
+STORED AS PARQUET
+LOCATION 's3://learnerlab-assim/silver/yellow_taxi_clean/';
+
+
+-- STEP 1b - Discover the 12 monthly partitions.
+-- Without this, every query returns zero rows.
+MSCK REPAIR TABLE nyctaxi.yellow_taxi_clean;
+
+
+-- STEP 1c - Verify: should return 35,541,024 to match Solution A exactly.
+SELECT COUNT(*) AS total_trips FROM nyctaxi.yellow_taxi_clean;
+
+
+-- ============================================================================
+-- STEP 2 - External table over the taxi zone lookup CSV
+-- ============================================================================
+
+CREATE EXTERNAL TABLE IF NOT EXISTS nyctaxi.zone_lookup (
+    locationid   INT,
+    borough      STRING,
+    zone         STRING,
+    service_zone STRING
+)
+ROW FORMAT SERDE 'org.apache.hadoop.hive.serde2.OpenCSVSerde'
+WITH SERDEPROPERTIES (
+    'separatorChar' = ',',
+    'quoteChar'     = '"'
+)
+LOCATION 's3://learnerlab-assim/bronze/taxi_zone_lookup/'
+TBLPROPERTIES ('skip.header.line.count' = '1');
+
+
+-- ============================================================================
+-- QUERY 1 - demand_by_hour
+-- Equivalent to: df.groupBy("pickup_month","pickup_dow","pickup_hour").agg(...)
+-- Expect 2016 rows (12 months x 7 days x 24 hours)
+-- ============================================================================
+
+SELECT
+    pickup_month,
+    pickup_dow,
+    pickup_hour,
+    COUNT(*)          AS trip_count,
+    AVG(fare_amount)  AS avg_fare,
+    AVG(tip_pct)      AS avg_tip_pct
+FROM nyctaxi.yellow_taxi_clean
+GROUP BY pickup_month, pickup_dow, pickup_hour
+ORDER BY pickup_month, pickup_dow, pickup_hour;
+
+
+-- ============================================================================
+-- QUERY 2 - zone_summary
+-- Equivalent to the PySpark zone_summary aggregation (with the zone join)
+-- ============================================================================
+
+SELECT
+    t.pu_zone,
+    z.zone              AS pu_zone_name,
+    z.borough           AS pu_borough,
+    COUNT(*)            AS trip_count,
+    AVG(t.fare_amount)  AS avg_fare,
+    AVG(t.fare_per_mile) AS avg_fare_per_mile,
+    AVG(t.tip_pct)      AS avg_tip_pct,
+    SUM(t.total_amount) AS total_revenue
+FROM nyctaxi.yellow_taxi_clean t
+LEFT JOIN nyctaxi.zone_lookup z
+       ON t.pu_zone = z.locationid
+GROUP BY t.pu_zone, z.zone, z.borough
+ORDER BY trip_count DESC;
+
+
+-- ============================================================================
+-- QUERY 3 - top_routes
+-- Equivalent to the PySpark window-function ranking:
+--   rank() over (partition by pickup_month order by total_revenue desc)
+-- Presto/Trino uses the same standard SQL window syntax.
+-- ============================================================================
+
+WITH route_month AS (
+    SELECT
+        t.pickup_month,
+        t.route,
+        zp.zone             AS pu_zone_name,
+        zd.zone             AS do_zone_name,
+        COUNT(*)            AS trip_count,
+        SUM(t.total_amount) AS total_revenue
+    FROM nyctaxi.yellow_taxi_clean t
+    LEFT JOIN nyctaxi.zone_lookup zp ON t.pu_zone = zp.locationid
+    LEFT JOIN nyctaxi.zone_lookup zd ON t.do_zone = zd.locationid
+    GROUP BY t.pickup_month, t.route, zp.zone, zd.zone
+),
+ranked AS (
+    SELECT
+        *,
+        RANK() OVER (PARTITION BY pickup_month ORDER BY total_revenue DESC) AS revenue_rank,
+        RANK() OVER (PARTITION BY pickup_month ORDER BY trip_count   DESC) AS volume_rank
+    FROM route_month
+)
+SELECT *
+FROM ranked
+WHERE revenue_rank <= 10 OR volume_rank <= 10
+ORDER BY pickup_month, revenue_rank;
+
+
+-- ============================================================================
+-- QUERY 4 - fare_anomalies (the algorithm)
+-- IQR-based outlier detection on fare_per_mile, computed PER zone-hour group.
+--
+-- PySpark used percentile_approx(); Presto/Trino's equivalent is
+-- approx_percentile(). Both are approximate quantile algorithms, so counts
+-- may differ very slightly from Solution A - worth noting in the report as a
+-- genuine engine difference rather than an error.
+--
+-- Expect roughly 1.76M rows (~4.96% of trips) based on Solution A.
+-- ============================================================================
+
+WITH bounds AS (
+    SELECT
+        pu_zone,
+        pickup_hour,
+        approx_percentile(fare_per_mile, 0.25) AS q1,
+        approx_percentile(fare_per_mile, 0.75) AS q3
+    FROM nyctaxi.yellow_taxi_clean
+    GROUP BY pu_zone, pickup_hour
+),
+bounds_calc AS (
+    SELECT
+        pu_zone,
+        pickup_hour,
+        q1,
+        q3,
+        q1 - 1.5 * (q3 - q1) AS lower_bound,
+        q3 + 1.5 * (q3 - q1) AS upper_bound
+    FROM bounds
+)
+SELECT
+    t.pickup_dt,
+    zp.zone AS pu_zone_name,
+    zd.zone AS do_zone_name,
+    t.fare_per_mile,
+    b.lower_bound,
+    b.upper_bound,
+    t.trip_duration_min,
+    t.tip_pct
+FROM nyctaxi.yellow_taxi_clean t
+JOIN bounds_calc b
+     ON t.pu_zone = b.pu_zone AND t.pickup_hour = b.pickup_hour
+LEFT JOIN nyctaxi.zone_lookup zp ON t.pu_zone = zp.locationid
+LEFT JOIN nyctaxi.zone_lookup zd ON t.do_zone = zd.locationid
+WHERE t.fare_per_mile < b.lower_bound
+   OR t.fare_per_mile > b.upper_bound
+LIMIT 100;
+
+
+-- QUERY 4b - anomaly COUNT, to compare directly against Solution A's
+-- "1761947 out of 35541024 (4.958%)"
+WITH bounds AS (
+    SELECT
+        pu_zone,
+        pickup_hour,
+        approx_percentile(fare_per_mile, 0.25) AS q1,
+        approx_percentile(fare_per_mile, 0.75) AS q3
+    FROM nyctaxi.yellow_taxi_clean
+    GROUP BY pu_zone, pickup_hour
+),
+bounds_calc AS (
+    SELECT
+        pu_zone,
+        pickup_hour,
+        q1 - 1.5 * (q3 - q1) AS lower_bound,
+        q3 + 1.5 * (q3 - q1) AS upper_bound
+    FROM bounds
+)
+SELECT
+    COUNT(*) AS anomaly_count,
+    ROUND(COUNT(*) * 100.0 / 35541024, 3) AS anomaly_pct
+FROM nyctaxi.yellow_taxi_clean t
+JOIN bounds_calc b
+     ON t.pu_zone = b.pu_zone AND t.pickup_hour = b.pickup_hour
+WHERE t.fare_per_mile < b.lower_bound
+   OR t.fare_per_mile > b.upper_bound;
+
+
+-- ============================================================================
+-- QUERY 5 - Column projection demo (Lab 8 Part 1.3 concept)
+-- Two queries on the SAME table: one narrow, one wide.
+-- Compare "Data scanned" - this demonstrates why columnar Parquet is cheaper.
+-- ============================================================================
+
+-- 5a - narrow: only 2 columns referenced
+SELECT pickup_hour, COUNT(*) AS trips
+FROM nyctaxi.yellow_taxi_clean
+GROUP BY pickup_hour;
+
+-- 5b - wide: all columns
+SELECT * FROM nyctaxi.yellow_taxi_clean LIMIT 10000;
+
+
+-- ============================================================================
+-- QUERY 6 - Partition pruning demo
+-- Compare bytes scanned: whole year vs a single month.
+-- Because pickup_month is a partition column, Athena skips 11/12 of the data.
+-- ============================================================================
+
+-- 6a - all 12 months
+SELECT COUNT(*) AS trips, AVG(fare_amount) AS avg_fare
+FROM nyctaxi.yellow_taxi_clean;
+
+-- 6b - one month only (partition pruning)
+SELECT COUNT(*) AS trips, AVG(fare_amount) AS avg_fare
+FROM nyctaxi.yellow_taxi_clean
+WHERE pickup_month = 1;
